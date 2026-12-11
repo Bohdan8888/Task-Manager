@@ -12,4 +12,16 @@ export const renderTasks = (items) => {
     )
     .join("");
   refs.taskList.innerHTML = markup;
+  refs.emptyMessage.hidden = items.length > 0;
 };
+ export  const countRender = (render) =>{
+
+refs.totalCount.textContent = render.length
+const filteredLengthActive = render
+.filter((item)=> item.completed === false)
+refs.activeCount.textContent = filteredLengthActive.length
+const filteredLengthComplite = render.filter((item)=> item.completed === true)
+refs.completedCount.textContent = filteredLengthComplite.length 
+
+
+}
